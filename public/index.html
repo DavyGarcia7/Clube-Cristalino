@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema do Clube</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="usuarios.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" id="sidebar">
+           <div class="sidebar-header">
+                <img class='logo' src="img/LOGO.png" alt="logo">
+                <span class="logo-text">Clube <strong>Cristalino</strong></span>
+            </div>
+            <nav class="sidebar-nav">
+                <button onclick="loadPage('dashboard.html', this)" class="nav-btn active">Dashboard</button>
+                <button onclick="loadPage('usuarios.html', this)" class="nav-btn">Usuários</button>
+                <button onclick="loadPage('carnes.html', this)" class="nav-btn">Carnês</button>
+                <button onclick="loadPage('chopada.html', this)" class="nav-btn">Chopada</button>
+                <button onclick="loadPage('loja.html', this)" class="nav-btn">Estoque / Loja</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="btn-theme">Modo Escuro</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="mobile-menu" onclick="toggleSidebar()">Menu</button>
+                <h2 id="page-title">Dashboard</h2>
+                <div class="user-profile">Administrador</div>
+            </header>
+
+            <section id="content-area" class="content-wrapper"></section>
+        </main>
+    </div>
+
+    <script>
+        async function loadPage(pageUrl, btn) {
+            const contentArea = document.getElementById('content-area');
+            const pageTitle = document.getElementById('page-title');
+
+            try {
+                const response = await fetch(pageUrl);
+                if (!response.ok) throw new Error(`Página ${pageUrl} não encontrada`);
+
+                const html = await response.text();
+                
+                // --- AJUSTE: Limpa e injeta o HTML apenas UMA VEZ ---
+                contentArea.innerHTML = html; 
+
+                // Atualiza a UI da Sidebar
+                if (btn) {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    pageTitle.innerText = btn.innerText;
+                }
+
+                // --- INICIALIZAÇÃO DE SCRIPTS (Sempre APÓS o único innerHTML) ---
+                if (pageUrl === 'usuarios.html' && typeof inicializarUsuarios === 'function') {
+                    inicializarUsuarios();
+                }
+                
+                // Verifique se o nome do arquivo é 'Carnês.html' ou 'carnes.html'
+                if ((pageUrl === 'carnes.html' || pageUrl === 'carnes.html') && typeof inicializarCarnes === 'function') {
+                    inicializarCarnes();
+                }
+
+                if (window.innerWidth <= 768) toggleSidebar();
+
+            } catch (error) {
+                console.error(error);
+                contentArea.innerHTML = `<div class="placeholder-content"><h3>⚠️ Erro</h3><p>Não foi possível carregar <strong>${pageUrl}</strong></p></div>`;
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        const themeBtn = document.getElementById('theme-toggle');
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            themeBtn.innerText = document.body.classList.contains('dark-mode') ? "Modo Claro" : "Modo Escuro";
+        });
+
+        window.onload = () => {
+            loadPage('dashboard.html', document.querySelector('.nav-btn.active'));
+        };
+    </script>
+    
+    <script src="usuarios.js"></script>
+    <script src="carnes.js"></script>
+</body>
+</html>

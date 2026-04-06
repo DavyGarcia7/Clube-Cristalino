@@ -1,0 +1,60 @@
+<div class="container-box p-4 md:p-6">
+    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg w-full max-w-4xl mx-auto mb-8 border border-slate-100">
+        <h2 class="text-2xl font-bold mb-6 text-indigo-600 border-b pb-2">Gestão de Carnês</h2>
+        
+        <form id="formGestaoCarnes" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+               <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Número do Carnê (ID):</label>
+                    <input type="number" id="reg_idcarne" placeholder="Digite o ID manualmente (ex: 11123)" required 
+                        class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none bg-white">
+                </div>
+           
+
+            <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1">Primeiro número:</label>
+                <input type="number" id="reg_num1" placeholder="Ex: 100" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1">Segundo número:</label>
+                <input type="number" id="reg_num2" placeholder="Ex: 200" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1">Terceiro número:</label>
+                <input type="number" id="reg_num3" placeholder="Ex: 300" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-600 mb-1">Quarto número:</label>
+                <input type="number" id="reg_num4" placeholder="Ex: 400" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-600 mb-1">Quinto número:</label>
+                <input type="number" id="reg_num5" placeholder="Ex: 500" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+            </div>
+            
+            <div class="md:col-span-2 mt-6">
+                <button type="submit" id="btnAcaoPrincipal" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all transform active:scale-[0.98] shadow-lg">
+                    Salvar Registro no Sistema
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100 w-full max-w-4xl mx-auto">
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-100">
+                <tr>
+                    <th class="p-4 font-semibold text-slate-600">ID</th>
+                    <th class="p-4 font-semibold text-slate-600">Números</th>
+                    <th class="p-4 font-semibold text-slate-600">Ações</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-carnes-corpo">
+                </tbody>
+        </table>
+    </div>
+</div>

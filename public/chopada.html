@@ -1,0 +1,67 @@
+<!--<div class="container-box p-4 md:p-6">
+    
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead class="bg-indigo-50">
+                    <tr>
+                        <th class="p-4 text-indigo-900 font-semibold">Nome</th>
+                        <th class="p-4 text-indigo-900 font-semibold">Email</th>
+                        <th class="p-4 text-indigo-900 font-semibold">Cargo</th>
+                        <th class="p-4 text-indigo-900 font-semibold text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-usuarios-corpo" class="divide-y divide-slate-100">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalCarne" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center z-[9999] p-4">
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-2xl w-full max-w-2xl relative max-h-[90vh] overflow-y-auto">
+            <button id="fecharModal" class="absolute top-4 right-4 text-slate-400 hover:text-red-500 text-3xl font-light transition-colors">&times;</button>
+            
+            <h2 class="text-2xl font-bold mb-6 text-indigo-600 border-b pb-2">Cadastro de Carne</h2>
+            
+            <form id="formCadastro" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Numero carne:</label>
+                    <input type="text" id="idcarne" placeholder="Ex: João Silva" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Primeiro numero:</label>
+                    <input type="text" id="num1" placeholder="Ex: João Silva" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Segundo numero:</label>
+                    <input type="text" id="num2" placeholder="Ex: João Silva" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+                </div>
+                
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Terceiro numero:</label>
+                    <input type="text" id="num3" placeholder="Ex: João Silva" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Quarto numero:</label>
+                    <input type="text" id="num4" placeholder="Ex: João Silva" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-600 mb-1">Quinto numero:</label>
+                    <input type="text" id="num5" placeholder="Ex: João Silva" required class="w-full border border-slate-200 p-3 rounded-lg focus:border-indigo-500 outline-none">
+                </div>
+                
+                
+                
+                
+                <div class="md:col-span-2 mt-6">
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all transform active:scale-[0.98] shadow-lg">
+                        Salvar no Sistema
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+/* --- Estilo Original Refatorado para Carnês --- */
+
+.container-box {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.table-container {
+    background-color: var(--bg-card, #1e1f1f);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(16, 133, 16, 0.2);
+    border: 1px solid var(--border-color, #2d2d2d);
+    overflow-x: auto;
+}
+
+thead th {
+    background-color: rgba(123, 241, 99, 0.05);
+    padding: 1.25rem 1rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    color: #1d9b2e;
+}
+
+#tabela-carnes-corpo tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid var(--border-color, #333);
+}
+
+#tabela-carnes-corpo tr:hover {
+    background-color: rgba(123, 241, 99, 0.02);
+}
+
+/* Inputs de Carnês */
+input.entrada-carne {
+    background-color: var(--bg-input, #f8fafc);
+    border: 1.5px solid var(--border-color, #cbe1cd);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+#btnAcaoPrincipal {
+    background-color: #1d9b2e;
+    color: white !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#btnAcaoPrincipal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(83, 229, 70, 0.4);
+}
+
+.btn-acao-tabela {
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 5px;
+    transition: transform 0.2s;
+}
+
+.btn-acao-tabela:hover {
+    transform: scale(1.1);
+}

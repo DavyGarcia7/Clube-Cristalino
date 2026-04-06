@@ -1,0 +1,267 @@
+/* --- Configurações de Transição Global --- */
+body {
+    background: var(--bg-body, linear-gradient(135deg, #f0f4ff, #f8fafc));
+    color: var(--text-main, #12be1e);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+    margin: 0;
+}
+
+/* Container de Controles */
+.flex.flex-col.md\:flex-row {
+    display: flex;
+    align-items: stretch; /* Garante que os filhos tentem ter a mesma altura */
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+/* Ajuste da Div da Busca */
+.flex.flex-col.md\:flex-row .mb-6 {
+    margin-bottom: 0 !important; /* Remove a margem que empurra o input para baixo */
+    flex: 1; /* Faz a busca ocupar o espaço restante no desktop */
+}
+
+/* Padronização de Altura para Input e Botão */
+#inputBusca, 
+#abrirModal {
+    height: 52px; /* Altura idêntica para ambos */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+
+}
+
+/* Estilo do Input */
+#inputBusca {
+    width: 100%;
+    padding: 0 1rem 0 2.5rem; /* Espaço para o ícone da lupa */
+    border: 1.5px solid #e2e8f0;
+}
+
+/* Estilo do Botão */
+#abrirModal {
+    justify-content: center;
+    white-space: nowrap; /* Impede o texto de quebrar linha */
+    padding: 0 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(16, 133, 16, 0.192);
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+/* --- Responsividade (Mobile) --- */
+@media (max-width: 768px) {
+    .flex.flex-col.md\:flex-row {
+        flex-direction: column; /* Empilha no celular */
+    }
+
+    #abrirModal, 
+    .flex.flex-col.md\:flex-row .mb-6 {
+        width: 100%; /* Ocupam a largura total no mobile */
+    }
+
+    #abrirModal {
+        order: -1; /* Opcional: coloca o botão ACIMA da busca no celular */
+    }
+}
+
+/* Pesquisar*/
+
+#tabela-usuarios-corpo tr {
+    transition: opacity 0.2s ease-in-out;
+    left: 50%;
+}
+
+
+/* --- Tabela Responsiva --- */
+.table-container {
+    background-color: var(--bg-card, #1e1f1f);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(16, 133, 16, 0.644);
+    border: 1px solid var(--border-color,#1e1f1f);
+    overflow-x: auto; /* Garante que a tabela não quebre no celular */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Evita que as colunas fiquem esmagadas */
+}
+
+thead th {
+    background-color: rgba(123, 241, 99, 0.05);
+    padding: 1.25rem 1rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1d9b2e;
+}
+
+#tabela-usuarios-corpo tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid var(--border-color, #f1f5f9);
+}
+
+#tabela-usuarios-corpo tr:hover {
+    background-color: rgba(123, 241, 99, 0.02);
+}
+
+#tabela-usuarios-corpo td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+/* --- Botões de Ação --- */
+.btn-edit, .btn-delete {
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+}
+
+.btn-edit {
+    background-color: #dcfce7; /* Verde claro */
+    color: #166534;
+}
+
+.btn-delete {
+    background-color: #fee2e2; /* Vermelho claro */
+    color: #991b1b;
+}
+
+.btn-edit:hover { background-color: #166534; color: white; transform: translateY(-2px); }
+.btn-delete:hover { background-color: #ef4444; color: white; transform: translateY(-2px); }
+
+/* --- Modal e Dark Mode --- */
+#modalCadastro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7); /* Overlay escuro */
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+#modalCadastro:not(.hidden) { display: flex; }
+
+/* O card usa variáveis para suportar Dark Mode automaticamente */
+#modalCadastro .bg-white {
+    background-color: var(--bg-card, #ffffff);
+    color: var(--text-main, #1f3b1e);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+}
+
+/* --- Título e Divisor --- */
+#modalCadastro h2 {
+    color: #1d9b2e; /* Indigo fixo para destaque */
+    border-color: var(--border-color, #f1f5f9);
+}
+
+/* --- Formulário em Grid --- */
+#formCadastro {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+/* Garante que labels e inputs fiquem agrupados corretamente */
+#formCadastro div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilização das Labels */
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    opacity: 0.8;
+    margin-bottom: 6px;
+}
+
+/* Inputs e Selects Adaptáveis */
+input, select {
+    background-color: var(--bg-input, #f8fafc);
+    border: 1.5px solid var(--border-color, #cbe1cd);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+/* Ajuste específico para o seletor de data (ícone branco no dark mode) */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: var(--calendar-filter, none); 
+}
+
+input:focus, select:focus {
+    background-color: var(--bg-card);
+    border-color: #1d9b2e;
+    box-shadow: 0 0 0 4px rgb(181, 253, 178);
+    outline: none;
+}
+
+/* --- Classes de Alinhamento --- */
+.md\:col-span-2 {
+    grid-column: span 2;
+}
+
+/* --- Botão Principal --- */
+button[type="submit"] {
+    background-color: #1d9b2e;
+    color: white !important;
+    font-weight: 700;
+    padding: 1rem;
+    border-radius: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button[type="submit"]:hover {
+    background-color:#1d9b2e;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(83, 229, 70, 0.4);
+}
+
+/* --- Responsividade (Mobile) --- */
+@media (max-width: 640px) {
+    #formCadastro {
+        grid-template-columns: 1fr; /* Tudo em uma coluna no celular */
+    }
+    .md\:col-span-2 {
+        grid-column: span 1;
+    }
+    #modalCadastro .bg-white {
+        padding: 1.5rem;
+    }
+}
+
+/* --- Animações --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
